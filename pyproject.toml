@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "constellations"
+version = "0.1.0"
+description = "See Markdown notes as a graph, and keep an AI-maintained wiki of linked pages."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6"]
+
+[project.optional-dependencies]
+# The AI commands: ingest, query, lint, and AI-found links (graph --infer).
+ai = ["anthropic>=1.0"]
+# Faster layout, better clusters and full YAML frontmatter. Everything works without them.
+fast = ["numpy>=1.24", "networkx>=3.2", "pyyaml>=6.0"]
+# Ingest PDFs, Word, PowerPoint and other non-text files.
+convert = ["markitdown>=0.1"]
+all = ["constellations[ai,fast,convert]"]
+# Checks run before every commit: pytest, ruff check, mypy. Playwright drives the page tests in Chromium.
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "playwright>=1.45"]
+
+[project.scripts]
+constellations = "constellations.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["constellations"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E731", "RUF001", "RUF002", "RUF003"]  # small lambdas are fine; "…" and "→" are wanted in text
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["constellations"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["numpy", "networkx", "yaml", "markitdown", "anthropic"]
+ignore_missing_imports = true

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="icon" href="__ICON__">
+<style>
+__STYLES__
+</style>
+</head>
+<body>
+<header>
+  <div class="heading"><h1 id="title"></h1><span id="stats"></span></div>
+  <div class="tools">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search notes" autocomplete="off" aria-label="Search notes" aria-controls="results">
+      <kbd>/</kbd>
+      <ul id="results" hidden></ul>
+    </div>
+    <span class="label-muted">Colour by</span>
+    <div class="tabs" id="colorBy" role="group" aria-label="Colour by"></div>
+    <div class="toggles" id="kindToggles" role="group" aria-label="Show"></div>
+    <label class="confidence" id="confBox" hidden>AI sureness
+      <input id="conf" type="range" min="0" max="100" step="5" value="50" aria-label="Lowest AI sureness to show">
+      <output id="confVal">0.50</output>
+    </label>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <svg id="graph" role="img" aria-label="Graph of notes and the links between them">
+      <g id="world"><g id="edges"></g><g id="nodes"></g><g id="labels"></g></g>
+    </svg>
+    <div class="zoom">
+      <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button type="button" id="fit" title="Fit the whole graph">Fit</button>
+    </div>
+  </div>
+  <aside id="panel"><div id="resize" title="Drag to resize"></div><div id="panelBody" aria-live="polite"></div></aside>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>
